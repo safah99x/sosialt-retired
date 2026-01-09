@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sosialt - Your Next Chapter Starts Here</title>
+    <meta name="description" content="Rediscover the joy of connection. Just speak naturally and your personal AI assistant helps you find activities and reconnect with friends.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #0891B2;
+            --primary-dark: #0E7490;
+            --accent: #06B6D4;
+            --text: #1D1D1F;
+            --text-secondary: #6B7280;
+            --bg: #FFFFFF;
+            --bg-secondary: #F0FDFF;
+            --border: #D1D5DB;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            font-size: 18px;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 100px 24px 80px;
+            background: linear-gradient(180deg, #FFFFFF 0%, #F0FDFF 100%);
+        }
+        
+        .hero-eyebrow {
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--primary);
+            letter-spacing: 0.02em;
+            margin-bottom: 16px;
+        }
+        
+        .hero h1 {
+            font-size: clamp(44px, 8vw, 72px);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            color: var(--text);
+            margin-bottom: 24px;
+            max-width: 800px;
+        }
+        
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-subtitle {
+            font-size: clamp(19px, 2.5vw, 22px);
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            max-width: 720px;
+            line-height: 1.5;
+        }
+        
+        .cta-group {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            align-items: center;
+        }
+        
+        .cta-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px 36px;
+            background: var(--primary);
+            color: white;
+            border-radius: 980px;
+            font-size: 18px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+            min-height: 60px;
+        }
+        
+        .cta-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+        
+        .cta-secondary {
+            font-size: 17px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        /* Social Proof */
+        .social-proof {
+            margin-top: 36px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .avatars {
+            display: flex;
+            align-items: center;
+        }
+        
+        .avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 2px solid white;
+            margin-left: -12px;
+            background: #E5E5EA;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .avatar:first-child {
+            margin-left: 0;
+        }
+        
+        .social-proof-text {
+            font-size: 16px;
+            color: var(--text-secondary);
+        }
+        
+        .social-proof-text strong {
+            color: var(--text);
+        }
+        
+        /* Sections */
+        .section {
+            padding: 100px 24px;
+            text-align: center;
+        }
+        
+        .section-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .section-eyebrow {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 14px;
+        }
+        
+        .section-title {
+            font-size: clamp(36px, 6vw, 52px);
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            color: var(--text);
+            margin-bottom: 18px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .section-subtitle {
+            font-size: 19px;
+            color: var(--text-secondary);
+            max-width: 560px;
+            margin: 0 auto 56px;
+            line-height: 1.6;
+        }
+        
+        /* Voice Demo - Spotify Lyrics Style */
+        .voice-demo {
+            background: linear-gradient(180deg, #0C4A6E 0%, #164E63 100%);
+            border-radius: 24px;
+            padding: 48px 32px;
+            max-width: 500px;
+            margin: 0 auto;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .mic-container {
+            margin-bottom: 32px;
+        }
+        
+        .mic-button {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .mic-button::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: inherit;
+            animation: none;
+            opacity: 0;
+        }
+        
+        .mic-button.listening::before {
+            animation: pulse 1.5s ease-out infinite;
+            opacity: 1;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.5; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+        
+        .mic-button:hover {
+            transform: scale(1.05);
+        }
+        
+        .mic-button svg {
+            width: 40px;
+            height: 40px;
+            fill: white;
+        }
+        
+        .mic-label {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 16px;
+        }
+        
+        .conversation {
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .message {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.4s ease;
+        }
+        
+        .message.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .message-user {
+            text-align: right;
+        }
+        
+        .message-ai {
+            text-align: left;
+        }
+        
+        .message-bubble {
+            display: inline-block;
+            padding: 14px 20px;
+            border-radius: 20px;
+            max-width: 85%;
+            text-align: left;
+        }
+        
+        .message-user .message-bubble {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border-bottom-right-radius: 6px;
+        }
+        
+        .message-ai .message-bubble {
+            background: white;
+            color: var(--text);
+            border-bottom-left-radius: 6px;
+        }
+        
+        .message-label {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 6px;
+        }
+        
+        .message-user .message-label {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .message-ai .message-label {
+            color: var(--primary);
+        }
+        
+        .message-text {
+            font-size: 17px;
+            line-height: 1.5;
+        }
+        
+        .message-text .word {
+            opacity: 0;
+            display: inline;
+            transition: opacity 0.1s ease;
+        }
+        
+        .message-text .word.visible {
+            opacity: 1;
+        }
+        
+        /* Features Section */
+        .features-section {
+            background: var(--bg-secondary);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-top: 56px;
+        }
+        
+        @media (max-width: 700px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 36px 28px;
+            border-radius: 20px;
+            text-align: left;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
+            border-color: var(--primary);
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(8, 145, 178, 0.1) 0%, rgba(6, 182, 212, 0.1) 100%);
+            border-radius: 16px;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 10px;
+        }
+        
+        .feature-card p {
+            font-size: 17px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+        
+        /* Quote Section */
+        .quote-section {
+            background: var(--bg-secondary);
+        }
+        
+        .quote-card {
+            max-width: 750px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 24px;
+            padding: 56px 48px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+        }
+        
+        .quote-text {
+            font-size: clamp(22px, 4vw, 30px);
+            font-weight: 500;
+            color: var(--text);
+            line-height: 1.4;
+            margin-bottom: 32px;
+        }
+        
+        .quote-text::before {
+            content: '"';
+            color: var(--primary);
+            font-size: 1.2em;
+        }
+        
+        .quote-text::after {
+            content: '"';
+            color: var(--primary);
+            font-size: 1.2em;
+        }
+        
+        .quote-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+        }
+        
+        .quote-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #E5E5EA;
+            overflow: hidden;
+        }
+        
+        .quote-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .quote-info {
+            text-align: left;
+        }
+        
+        .quote-name {
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--text);
+        }
+        
+        .quote-role {
+            font-size: 15px;
+            color: var(--text-secondary);
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: var(--bg);
+        }
+        
+        .cta-section h2 {
+            font-size: clamp(36px, 6vw, 52px);
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            color: var(--text);
+            margin-bottom: 18px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cta-section p {
+            font-size: 19px;
+            color: var(--text-secondary);
+            margin-bottom: 36px;
+            max-width: 540px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.5;
+        }
+        
+        .waitlist-form {
+            max-width: 480px;
+            margin: 0 auto;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 12px;
+        }
+        
+        @media (max-width: 540px) {
+            .form-row {
+                flex-direction: column;
+            }
+        }
+        
+        .form-input {
+            flex: 1;
+            padding: 18px 20px;
+            font-size: 17px;
+            font-family: inherit;
+            border: 2px solid var(--border);
+            border-radius: 980px;
+            background: white;
+            color: var(--text);
+            transition: all 0.2s ease;
+            min-height: 60px;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .form-input::placeholder {
+            color: var(--text-secondary);
+        }
+        
+        .btn-submit {
+            padding: 18px 28px;
+            background: var(--text);
+            color: white;
+            border: none;
+            border-radius: 980px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            min-height: 60px;
+        }
+        
+        .btn-submit:hover {
+            background: #000;
+            transform: translateY(-1px);
+        }
+        
+        .privacy-note {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 14px;
+        }
+        
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+        
+        footer {
+            padding: 36px 24px;
+            background: var(--bg-secondary);
+            text-align: center;
+        }
+        
+        .footer-text {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero -->
+    <section class="hero">
+        <p class="hero-eyebrow">Rediscover vibrant living</p>
+        <h1>Your next chapter<br><span>starts here.</span></h1>
+        <p class="hero-subtitle">Just speak naturally and your personal AI assistant helps you find activities and reconnect with friends. No complicated technology. Just connection.</p>
+        
+        <div class="cta-group">
+            <a href="#waitlist" class="cta-primary">Join the Waitlist</a>
+            <a href="#voice-demo" class="cta-secondary">Try voice assistant <span>→</span></a>
+        </div>
+        
+        <div class="social-proof">
+            <div class="avatars">
+                <div class="avatar"><img src="https://images.unsplash.com/photo-1566616213894-2d4e1baee5d8?w=80&h=80&fit=crop&crop=face" alt="User"></div>
+                <div class="avatar"><img src="https://images.unsplash.com/photo-1559893088-c0787ebfc084?w=80&h=80&fit=crop&crop=face" alt="User"></div>
+                <div class="avatar"><img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=80&h=80&fit=crop&crop=face" alt="User"></div>
+                <div class="avatar"><img src="https://images.unsplash.com/photo-1552058544-f2b08422138a?w=80&h=80&fit=crop&crop=face" alt="User"></div>
+                <div class="avatar" style="background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600;">+</div>
+            </div>
+            <p class="social-proof-text"><strong>892 people</strong> already on the waitlist</p>
+        </div>
+    </section>
+
+    <!-- Voice Demo -->
+    <section id="voice-demo" class="section">
+        <div class="section-container">
+            <p class="section-eyebrow">Voice-First Design</p>
+            <h2 class="section-title">Just talk. We'll listen.</h2>
+            <p class="section-subtitle">Your personal AI assistant takes your name. If you're Kari, it becomes Kari AI. Just speak naturally.</p>
+            
+            <div class="voice-demo">
+                <div class="mic-container">
+                    <button class="mic-button" id="mic-button" aria-label="Start voice demo">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/>
+                            <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
+                        </svg>
+                    </button>
+                    <p class="mic-label" id="mic-label">Tap to start conversation</p>
+                </div>
+                
+                <div class="conversation" id="conversation">
+                    <!-- Messages will be added dynamically -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section features-section">
+        <div class="section-container">
+            <p class="section-eyebrow">Features</p>
+            <h2 class="section-title">Designed for you.</h2>
+            <p class="section-subtitle">Technology that gets out of your way and helps you live the life you want.</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎤</div>
+                    <h3>Voice-First</h3>
+                    <p>No typing, no menus. Just speak naturally and your AI assistant understands. It's like having a helpful friend who's always ready to help.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">♿</div>
+                    <h3>Easy to Use</h3>
+                    <p>Large text, simple navigation, and no confusion. We designed Sosialt to be intuitive for everyone, regardless of tech experience.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Find What You Love</h3>
+                    <p>Discover activities that match your interests. Book clubs, hiking groups, coffee meetups, whatever brings you joy.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h3>Reconnect</h3>
+                    <p>Find old friends and make new ones. See who shares your interests and who's free when you are. Connection made simple.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote -->
+    <section class="section quote-section">
+        <div class="quote-card">
+            <p class="quote-text">I thought technology wasn't for me. Then I tried Sosialt. I just told it what I wanted and it understood. Now I have hiking plans every week.</p>
+            <div class="quote-author">
+                <div class="quote-avatar"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=120&h=120&fit=crop&crop=face" alt="Harald"></div>
+                <div class="quote-info">
+                    <p class="quote-name">Harald, 67</p>
+                    <p class="quote-role">Retired Teacher, Trondheim</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="waitlist" class="section cta-section">
+        <h2>Ready to explore?</h2>
+        <p>Join others who've rediscovered the joy of connection. Be first to experience technology that works for you, not the other way around.</p>
+        
+        <form id="waitlist-form" class="waitlist-form">
+            <div class="form-row">
+                <label for="email" class="sr-only">Your email address</label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    name="email" 
+                    class="form-input" 
+                    placeholder="Enter your email"
+                    required
+                    aria-label="Your email address"
+                >
+                <button type="submit" class="btn-submit">Join Waitlist</button>
+            </div>
+            <p class="privacy-note">No spam, ever. Unsubscribe anytime.</p>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p class="footer-text">© 2026 Sosialt. Made with ❤️ in Norway.</p>
+    </footer>
+
+    <script>
+        // Spotify-style Voice Demo
+        const micButton = document.getElementById('mic-button');
+        const micLabel = document.getElementById('mic-label');
+        const conversation = document.getElementById('conversation');
+        
+        const conversationFlow = [
+            { type: 'user', text: 'Find me a hiking group for this weekend' },
+            { type: 'ai', text: 'I found 3 hiking groups near you with walks planned for Saturday. The Trondheim Turlag has a gentle forest walk at 10am. Would you like me to sign you up?' },
+            { type: 'user', text: 'Yes please, that sounds perfect' },
+            { type: 'ai', text: 'Done! You\'re registered for the forest walk. I\'ve added it to your calendar and you\'ll get a reminder Friday evening. See you on the trail! 🥾' }
+        ];
+        
+        let isPlaying = false;
+        let currentStep = 0;
+        
+        function typeWords(element, text, callback) {
+            const words = text.split(' ');
+            element.innerHTML = words.map(word => `<span class="word">${word}</span>`).join(' ');
+            
+            const wordSpans = element.querySelectorAll('.word');
+            let i = 0;
+            
+            const interval = setInterval(() => {
+                if (i < wordSpans.length) {
+                    wordSpans[i].classList.add('visible');
+                    i++;
+                } else {
+                    clearInterval(interval);
+                    if (callback) callback();
+                }
+            }, 80);
+        }
+        
+        function showMessage(messageData, callback) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message message-${messageData.type}`;
+            
+            const label = messageData.type === 'user' ? 'You' : 'Your AI assistant';
+            
+            messageDiv.innerHTML = `
+                <div class="message-label">${label}</div>
+                <div class="message-bubble">
+                    <div class="message-text"></div>
+                </div>
+            `;
+            
+            conversation.appendChild(messageDiv);
+            
+            setTimeout(() => {
+                messageDiv.classList.add('visible');
+                const textElement = messageDiv.querySelector('.message-text');
+                typeWords(textElement, messageData.text, callback);
+            }, 100);
+        }
+        
+        function playConversation() {
+            if (currentStep >= conversationFlow.length) {
+                isPlaying = false;
+                micButton.classList.remove('listening');
+                micLabel.textContent = 'Tap to replay';
+                currentStep = 0;
+                return;
+            }
+            
+            const delay = currentStep === 0 ? 500 : 1000;
+            
+            setTimeout(() => {
+                showMessage(conversationFlow[currentStep], () => {
+                    currentStep++;
+                    playConversation();
+                });
+            }, delay);
+        }
+        
+        micButton.addEventListener('click', function() {
+            if (isPlaying) return;
+            
+            isPlaying = true;
+            conversation.innerHTML = '';
+            currentStep = 0;
+            
+            micButton.classList.add('listening');
+            micLabel.textContent = 'Listening...';
+            
+            playConversation();
+        });
+        
+        // Waitlist form
+        document.getElementById('waitlist-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button[type="submit"]');
+            btn.textContent = 'You\'re in! 🎉';
+            btn.disabled = true;
+            setTimeout(() => {
+                btn.textContent = 'Join Waitlist';
+                btn.disabled = false;
+                this.reset();
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
